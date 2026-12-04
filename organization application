@@ -1,0 +1,86 @@
+#include <iostream>
+using namespace std;
+
+// Base Class
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    void getPersonDetails() {
+        cout << "Enter Name: ";
+        getline(cin >> ws, name);
+
+        cout << "Enter Age: ";
+        cin >> age;
+    }
+
+    void displayPersonDetails() {
+        cout << "\nName: " << name << endl;
+        cout << "Age: " << age << endl;
+    }
+};
+
+// Derived Class
+class Employee : public Person {
+protected:
+    int employeeID;
+    float salary;
+
+public:
+    void getEmployeeDetails() {
+        getPersonDetails();
+
+        cout << "Enter Employee ID: ";
+        cin >> employeeID;
+
+        cout << "Enter Salary: ";
+        cin >> salary;
+    }
+
+    void displayEmployeeDetails() {
+        displayPersonDetails();
+
+        cout << "Employee ID: " << employeeID << endl;
+        cout << "Salary: " << salary << endl;
+    }
+};
+
+// Further Derived Class
+class Manager : public Employee {
+private:
+    string department;
+    int teamSize;
+
+public:
+    void getManagerDetails() {
+        getEmployeeDetails();
+
+        cout << "Enter Department: ";
+        getline(cin >> ws, department);
+
+        cout << "Enter Team Size: ";
+        cin >> teamSize;
+    }
+
+    void displayManagerDetails() {
+        cout << "\n===== MANAGER DETAILS =====\n";
+
+        displayEmployeeDetails();
+
+        cout << "Department: " << department << endl;
+        cout << "Team Size: " << teamSize << endl;
+    }
+};
+
+int main() {
+    Manager m;
+
+    cout << "MANAGER INFORMATION SYSTEM\n";
+
+    m.getManagerDetails();
+    m.displayManagerDetails();
+
+    return 0;
+}
