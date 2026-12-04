@@ -1,0 +1,89 @@
+#include <iostream>
+using namespace std;
+
+// Base Class
+class Vehicle {
+protected:
+    string brand;
+    string model;
+    int year;
+
+public:
+    void getVehicleDetails() {
+        cout << "Enter Brand: ";
+        getline(cin >> ws, brand);
+
+        cout << "Enter Model: ";
+        getline(cin >> ws, model);
+
+        cout << "Enter Manufacturing Year: ";
+        cin >> year;
+    }
+
+    void displayVehicleDetails() {
+        cout << "\nBrand: " << brand << endl;
+        cout << "Model: " << model << endl;
+        cout << "Year: " << year << endl;
+    }
+};
+
+// Derived Class 1
+class Car : public Vehicle {
+private:
+    int seats;
+
+public:
+    void getCarDetails() {
+        getVehicleDetails();
+
+        cout << "Enter Number of Seats: ";
+        cin >> seats;
+    }
+
+    void displayCarDetails() {
+        cout << "\n===== CAR DETAILS =====\n";
+        displayVehicleDetails();
+
+        cout << "Number of Seats: " << seats << endl;
+    }
+};
+
+// Derived Class 2
+class Bike : public Vehicle {
+private:
+    int engineCapacity;
+
+public:
+    void getBikeDetails() {
+        getVehicleDetails();
+
+        cout << "Enter Engine Capacity (CC): ";
+        cin >> engineCapacity;
+    }
+
+    void displayBikeDetails() {
+        cout << "\n===== BIKE DETAILS =====\n";
+        displayVehicleDetails();
+
+        cout << "Engine Capacity: "
+             << engineCapacity << " CC" << endl;
+    }
+};
+
+int main() {
+    Car c;
+    Bike b;
+
+    cout << "VEHICLE MANAGEMENT SYSTEM\n";
+
+    cout << "\nEnter Car Information:\n";
+    c.getCarDetails();
+
+    cout << "\nEnter Bike Information:\n";
+    b.getBikeDetails();
+
+    c.displayCarDetails();
+    b.displayBikeDetails();
+
+    return 0;
+}
