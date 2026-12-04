@@ -1,0 +1,37 @@
+
+#include <iostream>
+using namespace std;
+
+// Function Template
+template <class T>
+T findLarger(T a, T b)
+{
+    if (a > b)
+        return a;
+    else
+        return b;
+}
+
+int main()
+{
+    int x, y;
+    float p, q;
+    double m, n;
+
+    cout << "Enter two integer values: ";
+    cin >> x >> y;
+
+    cout << "Larger Integer: " << findLarger(x, y);
+
+    cout << "\n\nEnter two float values: ";
+    cin >> p >> q;
+
+    cout << "Larger Float: " << findLarger(p, q);
+
+    cout << "\n\nEnter two double values: ";
+    cin >> m >> n;
+
+    cout << "Larger Double: " << findLarger(m, n);
+
+    return 0;
+}
