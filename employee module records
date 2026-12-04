@@ -1,0 +1,89 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Employee
+{
+    int empID;
+    string name;
+    float salary;
+
+public:
+    void getDetails()
+    {
+        cout << "Enter Employee ID: ";
+        cin >> empID;
+
+        cout << "Enter Employee Name: ";
+        cin >> name;
+
+        cout << "Enter Employee Salary: ";
+        cin >> salary;
+    }
+
+    void displayDetails()
+    {
+        cout << "\nEmployee ID: " << empID;
+        cout << "\nEmployee Name: " << name;
+        cout << "\nEmployee Salary: " << salary << endl;
+    }
+};
+
+int main()
+{
+    Employee e;
+    int choice;
+
+    cout << "===== EMPLOYEE MANAGEMENT SYSTEM =====\n";
+    cout << "1. Add Employee Details\n";
+    cout << "2. Display Employee Details\n";
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    if (choice == 1)
+    {
+        ofstream fout("employee.txt", ios::app);
+
+        if (!fout)
+        {
+            cout << "File cannot be opened!";
+            return 1;
+        }
+
+        e.getDetails();
+
+        fout << "Employee ID: " ;
+        // Store employee details in the file
+        fout.close();
+
+        cout << "\nEmployee details saved successfully!";
+    }
+    else if (choice == 2)
+    {
+        ifstream fin("employee.txt");
+
+        if (!fin)
+        {
+            cout << "File not found!";
+            return 1;
+        }
+
+        string line;
+
+        cout << "\n===== EMPLOYEE RECORDS =====\n";
+
+        while (getline(fin, line))
+        {
+            cout << line << endl;
+        }
+
+        fin.close();
+    }
+    else
+    {
+        cout << "Invalid Choice!";
+    }
+
+    return 0;
+}
